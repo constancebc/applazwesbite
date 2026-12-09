@@ -3,5 +3,16 @@
   "framework": null,
   "buildCommand": "",
   "outputDirectory": "dist",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/calledtocode/classroom",
+      "destination": "/api/course"
+    }
+  ],
+  "functions": {
+    "api/course.js": {
+      "includeFiles": "private/**"
+    }
+  }
 }
