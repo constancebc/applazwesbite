@@ -2,7 +2,7 @@
 
 The private classroom is served by `api/course.js` at `/calledtocode/classroom` through a Vercel rewrite. No links appear on the homepage or sales page. HTML responses are marked noindex, nofollow, noarchive and no-store.
 
-There are 15 written lessons, five modules, exercises, a protected downloadable workbook, and browser-local progress and notes. No Zoom recordings, meeting URL, schedule, or personal instructor tool list have been supplied. The classroom explains that meeting details are provided separately.
+There are 15 written vibe coding lessons across five modules: creative briefing, AI prompting, visual direction, interactions, AI-assisted debugging, scope and data decisions, versioning, testing, and publishing. Includes exercises, a protected downloadable workbook, and browser-local progress and notes. No Zoom recordings, meeting URL, schedule, or personal instructor tool list have been supplied. The classroom explains that meeting details are provided separately.
 
 Password checks happen on the server. The access file stores salted scrypt password verification data and a hash of a high-entropy session token, not the password or usable session token. Login sets a Secure, HttpOnly, SameSite=Strict cookie. Signed-out responses never include lesson content. Purchase verification and individual student accounts are not implemented: this is shared-password access, provided separately after payment.
 
