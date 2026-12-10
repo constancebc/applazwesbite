@@ -14,4 +14,6 @@ Run `node scripts/test-course.cjs` from the project root to check access behavio
 
 ## Versions
 
-V1 is preserved in `course-versions/v1/`, including its original renderer, encrypted lesson bundle, and matching access verifier. V2 is the active course for visual artists and creatives who are new to coding and want to build apps with AI. It uses direct technical instructions, a worked commission brief builder example, and lets students choose their own product ideas. Lessons cover requirements, tool setup, prompting, design revisions, validation, testing, debugging, data decisions, backups, and deployment. V2 has separate browser-local notes and progress so it does not overwrite V1 notes. Password access remains unchanged.
+V1 is preserved in `course-versions/v1/`, including its original renderer, encrypted lesson bundle, and matching access verifier. V2 is the active course for fashion designers, visual artists, and other creatives who are new to coding and want to build apps with AI. It uses direct technical instructions, a worked commission brief builder example, and lets students choose their own product ideas. Lessons cover requirements, tool setup, prompting, design revisions, validation, testing, debugging, data decisions, backups, and deployment. V2 has separate browser-local notes and progress so it does not overwrite V1 notes. Password access remains unchanged.
+
+Examples include a fashion collection planner, interior-design room brief, photography shoot planner, and illustration commission brief. Students can choose their own app idea.
