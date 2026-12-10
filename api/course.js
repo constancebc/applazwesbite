@@ -51,7 +51,7 @@ module.exports = async function handler(req,res) {
  const lessons=modules.flatMap(m=>m.lessons);
  const url=new URL(req.url,'https://'+req.headers.host);
  if(url.searchParams.get('download')==='workbook'){res.setHeader('Content-Type','text/markdown; charset=utf-8');res.setHeader('Content-Disposition','attachment; filename="called-to-code-workbook.md"');return res.end(workbook(modules));}
- const slug=url.searchParams.get('lesson');const index=slug?lessons.findIndex(l=>l.slug===slug):0;
+ const requestedSlug=url.searchParams.get('lesson');const slug=requestedSlug==='codex'?'claude':requestedSlug;const index=slug?lessons.findIndex(l=>l.slug===slug):0;
  if(index<0)return send(404,shell('Lesson not found',`<main class="login"><h1>That lesson isn’t here.</h1><a href="${PATH}">Return to your classroom</a></main>`));
  return send(200,classroom(index,modules,csrf));
 };
