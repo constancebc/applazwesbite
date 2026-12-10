@@ -11,3 +11,7 @@ The `private` directory is outside the published static folder. It is bundled on
 To generate a new password, run `node scripts/rotate-course-password.cjs` locally. Enter the existing password at the hidden prompt. Save the displayed new password privately, commit both changed JSON files, and push to deploy. Rotation revokes previous passwords and session tokens. Do not put the password in HTML, GitHub, a commit message, or a public checkout confirmation.
 
 Run `node scripts/test-course.cjs` from the project root to check access behavior and lesson rendering. Tests substitute test-only credentials in memory and do not alter production access data.
+
+## Versions
+
+V1 is preserved in `course-versions/v1/`, including its original renderer, encrypted lesson bundle, and matching access verifier. V2 is the active studio edition: 15 lessons for visual artists and creatives, built around a fictional six-work artist project room, medium filters, a local inquiry shortlist, and an honest email-draft handoff. V2 has separate browser-local notes and progress so it does not overwrite V1 notes. Password access remains unchanged.
