@@ -17,6 +17,7 @@ require.cache[contentPath].exports={iv:iv.toString('base64'),tag:cipher.getAuthT
 const handler=require('../api/course.js');
 async function request(options={}){
  const req={method:'GET',url:'/calledtocode/classroom',headers:{host:'example.test'},...options};
+ if(req.method==='POST'){req.headers.cookie=(req.headers.cookie?req.headers.cookie+'; ':'')+'__Host-calledtocode-csrf='+('a'.repeat(64));req.body={csrf:'a'.repeat(64),...req.body};}
  const res={statusCode:200,headers:{},setHeader(k,v){this.headers[k.toLowerCase()]=v;},end(body=''){this.body=body;}};
  await handler(req,res);return res;
 }
@@ -26,6 +27,8 @@ async function request(options={}){
  const forged=await request({headers:{host:'example.test',cookie:'__Host-calledtocode=fake'}});assert.match(forged.body,/Course password/);
  const cross=await request({method:'POST',body:{action:'login',password},headers:{host:'example.test',origin:'https://evil.test'}});assert.equal(cross.statusCode,403);
  const bad=await request({method:'POST',body:{action:'login',password:'wrong'},headers:{host:'example.test',origin:'https://example.test'}});assert.equal(bad.statusCode,401);
+ const missingCsrf=await request({method:'POST',body:{action:'login',password,csrf:'wrong'},headers:{host:'example.test',origin:'null'}});assert.equal(missingCsrf.statusCode,403);
+ const inApp=await request({method:'POST',body:{action:'login',password},headers:{host:'example.test',origin:'null'}});assert.equal(inApp.statusCode,303);
  const good=await request({method:'POST',body:{action:'login',password},headers:{host:'example.test',origin:'https://example.test'}});assert.equal(good.statusCode,303);assert.match(good.headers['set-cookie'],/HttpOnly; Secure; SameSite=Strict/);
  const headers={host:'example.test',cookie:`__Host-calledtocode=${token}`};
  const modules=fixtureModules;
