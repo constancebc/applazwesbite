@@ -1,0 +1,8 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const builder = require('../private/prototype-builder.cjs');
+const base = `*{box-sizing:border-box}body{margin:0;background:#fdfaf8;color:#35212f;font:16px/1.8 Arial,sans-serif}main{max-width:900px;margin:0 auto;padding:45px 24px 65px}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.2}h1{font-size:clamp(38px,6vw,56px);letter-spacing:-1.5px;margin:0 0 18px}.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#8a6f7d}button,input,textarea,select{font:inherit}button{cursor:pointer}.button{background:#35212f;color:#fff;padding:13px 23px;border:1px solid #35212f;display:inline-block;font-size:14px}.quiet{background:transparent;border:1px solid #d5bfc9;color:#35212f;padding:9px 15px;font-size:13px}textarea{width:100%;resize:vertical;background:#fffdfc;color:#35212f}.brief-builder{margin-bottom:0}.brief-controls .button,.brief-controls .quiet,.brief-result-actions button,.brief-examples button{border-radius:12px}@media(max-width:600px){main{padding:30px 16px 45px}}`;
+const content=builder.render().replace('Module 1 / Interactive exercise','Your idea, ready to build');
+const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>Prototype Builder · Called to Code</title><style>${base}${builder.css}</style></head><body><main><p class="eyebrow">Called to Code</p><h1>Prototype Builder</h1>${content}</main>${builder.script()}</body></html>`;
+fs.writeFileSync(path.join(__dirname,'../dist/prototype-builder.html'),html);
+console.log('Built standalone /prototype-builder page.');
